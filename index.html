@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="./src/output.css" />
+  </head>
+
+  <body class="bg-black text-white h-screen flex flex-col">
+    <!-- Container -->
+    <div class="flex flex-1 overflow-hidden">
+      <!-- Sidebar -->
+      <div class="w-60 bg-zinc-900 p-4 flex flex-col">
+        <h1 class="text-2xl font-bold text-green-500 mb-6">MyPlayer</h1>
+        <ul class="space-y-4 flex-1">
+          <li class="hover:text-green-400 cursor-pointer">🏠 Home</li>
+          <li class="hover:text-green-400 cursor-pointer">🔍 Search</li>
+          <li class="hover:text-green-400 cursor-pointer">🎵 Playlist</li>
+          <li class="hover:text-green-400 cursor-pointer" id="File">
+            🎵 ADD Music
+          </li>
+        </ul>
+        <input type="file" id="fileInput" accept="audio/*" class="hidden" />
+      </div>
+
+      <!-- Main content -->
+      <div class="flex-1 bg-zinc-800 p-6 overflow-y-auto">
+        <h2 class="text-xl font-bold mb-4">Songs</h2>
+        <div class="flex flex-col gap-2 " id="playlist"></div>
+      </div>
+    </div>
+
+    <!-- Player Controls -->
+    <div class="bg-zinc-900 border-t border-zinc-800 px-6 py-2">
+      <!-- Progress Row -->
+      <div class="flex items-center space-x-2 w-full max-w-9xl mx-auto mb-2">
+        <span id="currentTime" class="text-xs text-gray-400">0:00</span>
+        <input
+          type="range"
+          id="progress"
+          value="0"
+          class="w-full accent-green-500"
+        />
+        <span id="duration" class="text-xs text-gray-400">0:00</span>
+      </div>
+
+      <!-- Control Row -->
+      <div class="flex items-center justify-between">
+        <!-- Left -->
+        <div class="flex items-center space-x-4 max-w-[200px]">
+          <img
+            id="cover"
+            src="./src/img/download.svg"
+            class="w-14 h-14 rounded-md flex-shrink-0"
+          />
+          <div id="playMusic" class="flex flex-col mr-44">
+            <p id="title" class="font-semibold truncate w-[450px]">Song Title</p>
+            <p id="artist" class="text-sm text-gray-400 truncate">Artist</p>
+          </div>
+        </div>
+
+        <!-- Center -->
+        <div class="flex items-center space-x-6 max-w-2xl">
+          <button class="">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M17 3h4v4h-2V5h-2l-4 5 4 5h2v-2h2v4h-4l-5-6-5 6H3v-2h3l4-5-4-5H3V5h5l5 6 4-5z"
+              />
+            </svg>
+          </button>
+          <button id="prev" class=" p-2 rounded-lg hover:bg-gray-500/20">
+            <svg
+              class="icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M20 4v16l-12-8 12-8zm-12 0v16h-2V4h2z" />
+            </svg>
+          </button>
+          <button id="play" class=" border-4 border-green-400  p-4 rounded-full hover:bg-gray-500/20">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path id="playPath" d="M4 2v20l18-10z" />
+            </svg>
+          </button>
+          <button id="next" class=" p-2 rounded-lg hover:bg-gray-500/20">
+            <svg
+              class="icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M4 4v16l12-8-12-8zm12 0v16h2V4h-2z" />
+            </svg>
+          </button>
+          <button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M7 7h10v2l3-3-3-3v2H5v6h2V7zm10 10H7v-2l-3 3 3 3v-2h12v-6h-2v4z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right -->
+        <div class="flex items-center space-x-2">
+          <button id="volome-off" class="text-white w-8 h-8">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path id="volumeIcon" d="M9 9H5v6h4l5 5V4L9 9z" />
+            </svg>
+          </button>
+          <input
+            id="volume"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            class="w-36 accent-green-500"
+          />
+          <span id="volumeValue" class="w-8 text-gray-400">50</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="audio"></audio>
+    <script src="./scripts/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </body>
+</html>
